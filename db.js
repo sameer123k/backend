@@ -1,16 +1,30 @@
-require('dotenv').config();
-
 const mongoose = require('mongoose');
 
-dbUrl = process.env.DBURL;
+let connectionPromise;
 
-mongoose.connect(dbUrl);
+async function connectDB() {
+    const dbUrl = process.env.DBURL;
 
-mongoose.connection.on('connected', () => {
-    console.log('Database Connected Successfully');
-})
-mongoose.connection.on('error', (err) => {
-    console.log('Database connection failed', err);
-})
+    if (!dbUrl) {
+        throw new Error('DBURL environment variable is required');
+    }
 
-module.exports = mongoose;
+    if (mongoose.connection.readyState === 1) {
+        return mongoose;
+    }
+
+    if (!connectionPromise) {
+        connectionPromise = mongoose.connect(dbUrl, {
+            serverSelectionTimeoutMS: 10000
+        }).then((connection) => {
+            console.log('Database connected successfully');
+            return connection;
+        }).finally(() => {
+            connectionPromise = undefined;
+        });
+    }
+
+    return connectionPromise;
+}
+
+module.exports = connectDB;

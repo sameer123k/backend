@@ -1,10 +1,10 @@
 
+require('dotenv').config();
+
 const express = require('express');
 const cors = require('cors');
 const userRoutes = require('./routes/route');
-// database 
-require('./db');
-require('dotenv').config();
+const connectDB = require('./db');
 
 const PORT = process.env.PORT || 5000;
 
@@ -14,9 +14,35 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Routes
-app.use('/api', userRoutes);
-
-app.listen(PORT, () => {
-    console.log(`🚀 Server is happily running on port ${PORT}`);
+app.get('/', (req, res) => {
+    res.json({
+        success: true,
+        message: 'Backend API is running'
+    });
 });
+
+// Routes
+app.use('/api', async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        console.error('Database connection failed:', error);
+        res.status(503).json({
+            success: false,
+            message: 'Database unavailable'
+        });
+    }
+}, userRoutes);
+
+if (require.main === module) {
+    connectDB().catch((error) => {
+        console.error('Database connection failed:', error);
+    });
+
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+}
+
+module.exports = app;

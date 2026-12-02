@@ -25,7 +25,7 @@ A Node.js and Express API for registering users, signing in, and managing JWT to
 
 3. Edit `.env` and set `DBURL` to your MongoDB connection string and `Secrek_key_is` to a long, random JWT signing secret. Keep `.env` private; it is excluded from Git.
 
-4. Start the API:
+4. Start the API locally:
 
    ```sh
    npm run dev
@@ -33,17 +33,23 @@ A Node.js and Express API for registering users, signing in, and managing JWT to
 
    Or use `npm start` to start without the development watcher. The server listens on port `5000` by default; set `PORT` to change it.
 
+## Deploying to Vercel
+
+1. Push this backend folder to GitHub. When importing a monorepo, set Vercel's **Root Directory** to `backend` (or the folder containing this `package.json`).
+2. Vercel detects the exported Express app in `app.js`; leave the build and output directory settings at their defaults.
+3. In the Vercel project's **Settings > Environment Variables**, add `DBURL` with your hosted MongoDB connection string and `Secrek_key_is` with a long, random secret. Add both for Production (and Preview too if you deploy previews). Do not use the local `127.0.0.1` database URL on Vercel.
+4. Ensure your MongoDB provider permits connections from Vercel and that the database user/password in `DBURL` are correct. Redeploy after adding or changing environment variables.
+5. Visit the deployment URL; it should return `{"success":true,"message":"Backend API is running"}`. API endpoints are under `/api`, for example `POST /api/addUser`.
+
 ## Configuration
 
-The `.env.example` file lists the required settings. The route-path settings are configurable; the defaults below are the paths provided in that example.
+The `.env.example` file lists the settings used for local development. Route paths are defined in the application and do not need environment variables.
 
 | Setting | Purpose |
 | --- | --- |
 | `PORT` | HTTP port (default: `5000`) |
 | `DBURL` | MongoDB connection string |
 | `Secrek_key_is` | Secret used to sign and verify JWTs |
-| `adduser`, `getallusers`, `getuser`, `deleteuser` | User registration and user routes |
-| `loginuser`, `verifytoken`, `deletetoken` | Login and token routes |
 
 ## API routes
 

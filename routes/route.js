@@ -1,5 +1,3 @@
-require('dotenv').config();
-
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -16,7 +14,7 @@ const secretKey = process.env.Secrek_key_is;
 
 const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value || '');
 
-router.post(process.env.adduser, async (req, res) => {
+router.post('/addUser', async (req, res) => {
     try {
         const { name, email, phone, password } = req.body;
 
@@ -78,7 +76,7 @@ router.post(process.env.adduser, async (req, res) => {
     }
 });
 
-router.get(process.env.getallusers, async (req, res) => {
+router.get('/getall', async (req, res) => {
     try {
         const allData = await dbmodel.find();  // find for all data get mongodb method
         res.status(200).json({
@@ -91,7 +89,7 @@ router.get(process.env.getallusers, async (req, res) => {
     }
 })
 
-router.get(process.env.getuser, async (req, res) => {
+router.get('/getUser/:id', async (req, res) => {
     try {
         const UserId = req.params.id;
         const uerDataIs = await dbmodel.findById(UserId);
@@ -104,7 +102,7 @@ router.get(process.env.getuser, async (req, res) => {
     }
 })
 
-router.delete(process.env.deleteuser, async (req, res) => {
+router.delete('/deleteuser/:id', async (req, res) => {
     try {
         const UserId = req.params.id;
 
@@ -119,7 +117,7 @@ router.delete(process.env.deleteuser, async (req, res) => {
     }
 })
 
-router.post(process.env.loginuser, async (req, res) => {
+router.post('/loginUser', async (req, res) => {
     try {
         const { email, password } = req.body;
 
@@ -175,7 +173,7 @@ router.post(process.env.loginuser, async (req, res) => {
     }
 })
 
-router.post(process.env.verifytoken, requireAuth, async (req, res) => {
+router.post('/verifytoken', requireAuth, async (req, res) => {
     const token = req.token;
     try {
         const checktoken = await tokenModel.findOne({ token });
@@ -197,7 +195,7 @@ router.post(process.env.verifytoken, requireAuth, async (req, res) => {
     }
 })
 
-router.delete(process.env.deletetoken, requireAuth, async (req, res) => {
+router.delete('/deletetoken', requireAuth, async (req, res) => {
     const tokenis = req.token;
     try {
         await tokenModel.findOneAndDelete({ token: tokenis });
