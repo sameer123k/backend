@@ -211,4 +211,41 @@ router.delete('/deletetoken', requireAuth, async (req, res) => {
     }
 })
 
+
+router.post('/changepass', async (req, res) => {
+    const { email, oldpassword, newpassword } = req.body;
+
+    try {
+        const emailCheck = await dbmodel.findOne({ email });
+
+        if (!emailCheck) {
+            return res.json({ "message": "Email Not Found" });
+        }
+        else {
+            const passCheck = await bcrypt.compare(oldpassword, emailCheck.password);
+
+            if (!passCheck) {
+                return res.json({ "message": "Old Password Not Matched" });
+            }
+            else {
+                const hashnewpass = await bcrypt.hash(newpassword, 12);
+
+                const updatepass = await dbmodel.findOneAndUpdate(
+                    { email: email },
+                    {
+                        $set: { password: hashnewpass }
+                    },
+                    { new: true }
+                );
+
+                return res.json({ "message": "Password Changed Successfully" });
+            }
+        }
+
+    } catch (error) {
+        return res.status(500).json(error);
+    }
+});
+
+
 module.exports = router; 
