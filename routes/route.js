@@ -78,7 +78,7 @@ router.post('/addUser', async (req, res) => {
 
 router.get('/getall', async (req, res) => {
     try {
-        const allData = await dbmodel.find();  // find for all data get mongodb method
+        const allData = await dbmodel.find();
         res.status(200).json({
             message: 'Get Data Successfully',
             data: allData
@@ -161,7 +161,7 @@ router.post('/loginUser', async (req, res) => {
         return res.status(200).json({
             sts: 3,
             success: true,
-            message: "Login Successful",
+            message: "Login Successfull",
             username: EmailCheck.name,
             token,
             userEmail: EmailCheck.email,
