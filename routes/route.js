@@ -163,7 +163,8 @@ router.post('/loginUser', async (req, res) => {
             success: true,
             message: "Login Successful",
             username: EmailCheck.name,
-            token
+            token,
+            userEmail: EmailCheck.email,
         });
     } catch (error) {
         return res.status(500).json({
@@ -210,7 +211,6 @@ router.delete('/deletetoken', requireAuth, async (req, res) => {
         });
     }
 })
-
 
 router.post('/changepass', async (req, res) => {
     const { email, oldpassword, newpassword } = req.body;
