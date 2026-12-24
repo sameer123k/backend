@@ -21,6 +21,22 @@ const dataTable = new mongoose.Schema({
     password: {
         type: String,
         required: true,
+    },
+    resetOtp: {
+        type: String,
+        select: false,
+    },
+    resetOtpExpires: {
+        type: Date,
+        select: false,
+    },
+    resetTokenHash: {
+        type: String,
+        select: false,
+    },
+    resetTokenExpires: {
+        type: Date,
+        select: false,
     }
 })
 
