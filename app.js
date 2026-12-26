@@ -4,6 +4,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const userRoutes = require('./routes/route');
+const adminRoutes = require('./routes/adminroutes');
 const connectDB = require('./db');
 
 const PORT = process.env.PORT || 5000;
@@ -34,6 +35,20 @@ app.use('/api', async (req, res, next) => {
         });
     }
 }, userRoutes);
+
+// admin routes
+app.use('/api/admin', async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        console.error('Database connection failed:', error);
+        res.status(503).json({
+            success: false,
+            message: 'Database unavailable'
+        });
+    }
+}, adminRoutes);
 
 if (require.main === module) {
     connectDB().catch((error) => {
